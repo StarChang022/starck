@@ -42,25 +42,25 @@
 
 	<main class="page-wrapper">
 		<h1>John-Larry-Kelly</h1>
-		<span class="report-date">報告撰寫日期：2026 年 12 月 3 日</span>
+		<span class="report-date">報告撰寫日期：2026 年 12 月 4 日</span>
 
 		<!-- 台股大盤趨勢 -->
 		<section class="section">
 			<h2 class="section-title">台股大盤趨勢</h2>
 
 			<div class="callout" style="margin-bottom: 1.5rem;">
-				<p><strong>總體環境裁決：🟢 Risk-On（順風攻擊期，S<sub>mkt</sub> = +3 &ge; +3）</strong> &mdash; 隨加權指數 20MA 止跌翻揚且近 3 日法人累計買超 +781.43 億元，環境計數升至 <strong>S<sub>mkt</sub> = +3</strong>，環境乘數恢復為 <strong>&kappa;<sub>regime</sub> = 1.00</strong>，總在險上限 <strong>H<sub>max</sub> = 6.00%</strong>，同時回撤斷路器維持解鎖 <strong>&kappa;<sub>dd</sub> = 1.00</strong>！惟指數仍壓在下彎之 60MA 季線下方（m<sub>1</sub> = 0）、大盤 ATR<sub>14</sub> = 1,940.76 點波動仍劇，且外資台指期淨空單高達 106,688 口。全數指定非持股標的因急彈後結構停損距離超過 8.0%（<code>ERR_STOP_TOO_WIDE</code>）或低於季線而被過濾，次日新開倉買進配額為 <strong>0 股</strong>，最高優先為「執行 2887 出清（40 股）、3037 欣興 P3 減碼 50%（16 股）與 3533 嘉澤違規降倉（28 股），將總在險熱度壓降至 <strong>2.233%</strong>、現金拉升至 <strong>59.79%</strong>」！</p>
+				<p><strong>總體環境裁決：🟡 技術面計數勉強維持順風下緣（S<sub>mkt</sub> = +3 &ge; +3），惟連續時間凱利變異數（&sigma;<sup>2</sup>）飆升觸發煞車</strong> &mdash; 依《Kelly-Criterion.md》公式核算大盤計數 <strong>S<sub>mkt</sub> = +3</strong>，環境乘數維持 <strong>&kappa;<sub>regime</sub> = 1.00</strong>，總在險上限 <strong>H<sub>max</sub> = 6.00%</strong>，回撤斷路器維持 <strong>&kappa;<sub>dd</sub> = 1.00</strong>（DD<sub>t</sub> = 7.30% &lt; 8.0%、L<sub>streak</sub> = 0）。惟加權指數單日急殺重挫 -1,079.63 點失守 5MA、60MA 季線持續下彎（m<sub>1</sub> = 0），全市場個股波動率急遽擴大，導致全體候選股均因 10 日結構停損距離超過 8.0% 觸發 <code>ERR_STOP_TOO_WIDE</code>！次日新開倉買進配額強制為 <strong>0 股</strong>，優先執行 <strong>3533 嘉澤（出清 78 股）</strong> 與 <strong>2887 台新新光金（出清 40 股）</strong> 停損，以及 <strong>3037 欣興 P3 減碼 50%（16 股）</strong>，將總在險資金熱度 H<sub>open</sub> 驟降至 <strong>0.947%</strong>、現金拉升至 <strong>76.45%</strong>！</p>
 			</div>
 
 			<div class="sub-block">
 				<div class="sub-block-title">條件機率空間（大盤環境計數模型 S<sub>mkt</sub>）</div>
-				<p style="font-size: 0.875rem;">依據《Kelly-Criterion.md》第 1 章與第 2.1 節封閉型算式，代入 2026 年 12 月 3 日收盤數據精確計算 S<sub>mkt</sub> &isin; [-5, +6]：</p>
+				<p style="font-size: 0.875rem;">依據愛德華·索普條件機率算牌模型與《Kelly-Criterion.md》第 2.1 節封閉型算式，代入 2026 年 12 月 4 日收盤數據精確計算 S<sub>mkt</sub> &isin; [-5, +6]：</p>
 				<ol style="font-size: 0.875rem; line-height: 1.8; margin-top: 0.5rem; padding-left: 1.25rem;">
-					<li><strong>均線位階分（m<sub>1</sub> &isin; {-2, 0, +2}）</strong>：I<sub>t</sub> = 42,043.09 &gt; MA<sub>20,t</sub> = 40,521.55 且 &lt; MA<sub>60,t</sub> = 44,817.15（夾於月季線之間）&rArr; <strong>m<sub>1</sub> = 0 分</strong></li>
-					<li><strong>均線斜率動能分（m<sub>2</sub> &isin; {-1, 0, +1, +2}）</strong>：MA<sub>20,t</sub> (40,521.55) &ge; MA<sub>20,t-1</sub> (40,498.13) 得 1 分；MA<sub>60,t</sub> (44,817.15) &lt; MA<sub>60,t-1</sub> (44,880.72) 得 0 分；未雙線同步下彎不扣分（1 + 0 - 0）&rArr; <strong>m<sub>2</sub> = +1 分</strong></li>
-					<li><strong>年線長牛保護分（m<sub>3</sub> &isin; {-1, +1}）</strong>：I<sub>t</sub> = 42,043.09 &gt; MA<sub>240,t</sub> = 39,879.24（穩居年線之上）&rArr; <strong>m<sub>3</sub> = +1 分</strong></li>
-					<li><strong>市場寬度（櫃買共振）與法人資金流向分（m<sub>4</sub> &isin; {-1, 0, +1}）</strong>：近 3 日三大法人合計買超 +526.47 - 10.48 + 265.44 = +781.43 億元 &gt; 0（&#120128; = 1），且櫃買指數 I<sub>TPEx,t</sub> = 324.92 &gt; MA<sub>20,TPEx,t</sub> = 306.76（&#120128; = 1），故 1 + 1 - 1 &rArr; <strong>m<sub>4</sub> = +1 分</strong></li>
-					<li><strong>大盤累計計數總分</strong>：<strong>S<sub>mkt</sub> = 0 + 1 + 1 + 1 = +3 &ge; +3</strong> &rArr; 🟢 <strong>順風攻擊期 Risk-On（&kappa;<sub>regime</sub> = 1.00，H<sub>max</sub> = 6.00%）</strong></li>
+					<li><strong>均線位階分（m<sub>1</sub> &isin; {-2, 0, +2}）</strong>：I<sub>t</sub> = 40,963.46 &gt; MA<sub>20,t</sub> = 40,584.64 且 &lt; MA<sub>60,t</sub> = 44,724.02（夾於月季線之間）&rArr; <strong>m<sub>1</sub> = 0 分</strong></li>
+					<li><strong>均線斜率動能分（m<sub>2</sub> &isin; {-1, 0, +1, +2}）</strong>：MA<sub>20,t</sub> (40,584.64) &ge; MA<sub>20,t-1</sub> (40,521.55) 得 1 分；MA<sub>60,t</sub> (44,724.02) &lt; MA<sub>60,t-1</sub> (44,817.15) 得 0 分；未雙線同步下彎不扣分（1 + 0 - 0）&rArr; <strong>m<sub>2</sub> = +1 分</strong></li>
+					<li><strong>年線長牛保護分（m<sub>3</sub> &isin; {-1, +1}）</strong>：I<sub>t</sub> = 40,963.46 &gt; MA<sub>240,t</sub> = 39,933.34（穩居年線之上）&rArr; <strong>m<sub>3</sub> = +1 分</strong></li>
+					<li><strong>市場寬度（櫃買共振）與法人資金流向分（m<sub>4</sub> &isin; {-1, 0, +1}）</strong>：近 3 日三大法人合計買超 -41,147,013 + 50,839,277 - 1,047,593 = +8,644,671 千元 &gt; 0（&#120128; = 1），且櫃買指數 I<sub>TPEx,t</sub> = 317.90 &gt; MA<sub>20,TPEx,t</sub> = 307.46（&#120128; = 1），故 1 + 1 - 1 &rArr; <strong>m<sub>4</sub> = +1 分</strong></li>
+					<li><strong>大盤累計計數總分</strong>：<strong>S<sub>mkt</sub> = 0 + 1 + 1 + 1 = +3 &ge; +3</strong> &rArr; 🟢 <strong>順風攻擊期邊緣 Risk-On（&kappa;<sub>regime</sub> = 1.00，H<sub>max</sub> = 6.00%）</strong></li>
 				</ol>
 			</div>
 
@@ -71,7 +71,7 @@
 						<thead>
 							<tr>
 								<th>指數名稱</th>
-								<th class="num">12/03 收盤</th>
+								<th class="num">12/04 收盤</th>
 								<th class="num">漲跌 (幅度)</th>
 								<th class="num">成交金額</th>
 								<th>均線排列與位階評估</th>
@@ -80,27 +80,27 @@
 						<tbody>
 							<tr>
 								<td class="stock">加權指數 TWSE</td>
-								<td class="num pos">42,043.09</td>
-								<td class="num pos">+791.08 (+1.92%)</td>
-								<td class="num">7,592.34 億元</td>
-								<td>10MA (39,557.75) &lt; 240MA (39,879.24) &lt; 20MA (40,521.55) &lt; 5MA (41,052.55) &lt; 60MA (44,817.15) &lt; 120MA (44,905.12)；ATR<sub>14</sub>=1,940.76 (4.62%)</td>
+								<td class="num neg">40,963.46</td>
+								<td class="num neg">-1,079.63 (-2.57%)</td>
+								<td class="num">8,796 億元</td>
+								<td>240MA (39,933.34) &lt; 10MA (40,050.77) &lt; 20MA (40,584.64) &lt; 5MA (41,383.63) &lt; 60MA (44,724.02) &lt; 120MA (44,886.27)；長黑破 5MA</td>
 							</tr>
 							<tr>
 								<td class="stock">櫃買指數 TPEx</td>
-								<td class="num pos">324.92</td>
-								<td class="num pos">+14.00 (+4.50%)</td>
-								<td class="num">1,855 億元</td>
-								<td>10MA (293.54) &lt; 20MA (306.76) &lt; 5MA (308.43) &lt; 240MA (359.99) &lt; 60MA (368.94) &lt; 120MA (385.63)；仍低於年季線</td>
+								<td class="num neg">317.90</td>
+								<td class="num neg">-7.02 (-2.16%)</td>
+								<td class="num">1,972 億元</td>
+								<td>10MA (299.00) &lt; 20MA (307.46) &lt; 5MA (314.86) &lt; 240MA (360.23) &lt; 60MA (367.53) &lt; 120MA (384.90)；仍低於年季線</td>
 							</tr>
 						</tbody>
 					</table>
 				</div>
-				<p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.5rem;">連續時間凱利公式 f* &asymp; (&mu; - r<sub>f</sub>) / &sigma;<sup>2</sup>：加權指數 ATR<sub>14</sub> 高達 1,940.76 點（約 4.62%），美國 10 年期公債殖利率（r<sub>f</sub>）續升至 <strong>5.08%</strong>，且昨夜費半重挫 <span class="neg">-2.59%</span>（9,626.80 點）、TSM ADR 跌 <span class="neg">-2.04%</span>（370.61 美元）。在分母 &sigma;<sup>2</sup> 與無風險利率偏高下，分數凱利折減係數 k<sub>frac</sub> = 1/15（&asymp; 0.0667）與 8.0% 停損硬上限正發揮關鍵煞車保護作用。</p>
+				<p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.5rem;">連續時間凱利公式 f* &asymp; (&mu; - r<sub>f</sub>) / &sigma;<sup>2</sup>：加權指數單日高低振幅達 <strong>1,528.73 點（約 3.64%）</strong>，全市場個股 ATR<sub>14</sub> 普遍飆升至股價的 <strong>7%～11%</strong>（10 日結構低點遠在現價下方 16%～38%），加上美國 10 年期公債殖利率（r<sub>f</sub>）連三日守穩 <strong>5.08%</strong>。在分母 &sigma;<sup>2</sup> 急劇放大下，8.0% 停損硬上限正發揮關鍵煞車保護，將全數高波動候選股擋在門外。</p>
 			</div>
 
 			<div class="sub-block">
 				<div class="sub-block-title">籌碼結構與分析結論</div>
-				<p style="font-size: 0.875rem;">12/03 三大法人現貨同步轉買 <strong><span class="pos">+526.47 億元</span></strong>（外資 <span class="pos">+363.21 億</span>、投信連 6 買 <span class="pos">+90.96 億</span>、自營商 <span class="pos">+72.30 億</span>）；台指期外資淨空單小幅回補 1,387 口至 <strong>-106,688 口</strong>（投信淨多單續增至 +105,536 口），新台幣終場升值 4.5 分收 <strong>32.946 元</strong>。結論：雖大盤跨入 S<sub>mkt</sub> = +3 Risk-On，因現有持股違規與個股停損距離過寬，明日先透過出清 2887、減碼 3037 與 3533 將現金拉升至 59.79%、電子佔比壓回 28.27%、總在險熱度 H<sub>open</sub> 降至 <strong>2.233%</strong>，從容迎接 12/04 非農與下週 FOMC。</p>
+				<p style="font-size: 0.875rem;">12/04 外資翻臉大砍現貨 <strong><span class="neg">-412.18 億元</span></strong>、自營商賣超 <span class="neg">-49.21 億元</span>，僅投信連 7 買超 <span class="pos">+49.93 億元</span>，三大法人合計賣超 <strong><span class="neg">-411.47 億元</span></strong>；外資台指期未平倉淨空單連續三日回補，今日再減 3,102 口至 <strong>-103,586 口</strong>（惟仍高居 10.35 萬口警戒區），新台幣貶值 3.5 分收 <strong>32.981 元</strong>（盤中一度見 33.074 元）。結論：雖計數維持 S<sub>mkt</sub> = +3，但全數指定候選股觸發 <code>ERR_STOP_TOO_WIDE</code>，次日開新倉 <strong>0 股</strong>，集中處置 3533、2887 與 3037 後將總持股降至 <strong>23.55%</strong>、現金拉升至 <strong>76.45%</strong>、總在險資金 H<sub>open</sub> 降至 <strong>0.947%</strong>。</p>
 			</div>
 		</section>
 
@@ -113,7 +113,7 @@
 					<thead>
 						<tr>
 							<th>投資組合風控指標</th>
-							<th class="num">12/03 最新數值</th>
+							<th class="num">12/04 最新數值</th>
 							<th>比例 / 風控檢核</th>
 						</tr>
 					</thead>
@@ -121,42 +121,42 @@
 						<tr>
 							<td class="stock">投資組合檔數</td>
 							<td class="num">5 檔個股</td>
-							<td>2887 台新新光金、3037 欣興、3443 創意 (+3 股)、3533 嘉澤、6446 藥華藥 (+16 股)</td>
+							<td>2887 台新新光金、3037 欣興、3443 創意、3533 嘉澤、6446 藥華藥</td>
 						</tr>
 						<tr>
 							<td class="stock">資產總計 (W<sub>t</sub>)</td>
-							<td class="num pos">518,485 元</td>
-							<td>前次平倉 3017 奇鋐獲利 +815 元（L<sub>streak</sub> = 0）&rArr; <strong>&kappa;<sub>dd</sub> = 1.00</strong></td>
+							<td class="num">508,303 元</td>
+							<td>峰值淨值 ~548,351 元（DD<sub>t</sub> = 7.30% &lt; 8.0%，L<sub>streak</sub> = 0）&rArr; <strong>&kappa;<sub>dd</sub> = 1.00</strong></td>
 						</tr>
 						<tr>
 							<td class="stock">股票總市值</td>
-							<td class="num">271,766 元</td>
-							<td>佔總資產 <strong>52.42%</strong>（次日處置後降至 208,476 元 / 40.21%）</td>
+							<td class="num">261,584 元</td>
+							<td>佔總資產 <strong>51.46%</strong>（次日處置後降至 119,718 元 / 23.55%）</td>
 						</tr>
 						<tr>
 							<td class="stock">可用現金 (C<sub>cash</sub>)</td>
 							<td class="num">246,719 元</td>
-							<td>佔總資產 <strong>47.58%</strong>（次日處置後拉升至 310,009 元 / 59.79%）</td>
+							<td>佔總資產 <strong>48.54%</strong>（次日處置後拉升至 388,585 元 / 76.45%）</td>
 						</tr>
 						<tr>
 							<td class="stock">基準 1R 風險預算</td>
-							<td class="num">5,185 元 (1.0%)</td>
-							<td>&kappa;<sub>regime</sub>=1.00 &times; &kappa;<sub>dd</sub>=1.00，H<sub>max</sub> = 6.00%（單筆最高 r<sub>cap</sub> = 1.20%）</td>
+							<td class="num">5,083.03 元 (1.0%)</td>
+							<td>&kappa;<sub>regime</sub>=1.00 &times; &kappa;<sub>dd</sub>=1.00，H<sub>max</sub> = 6.00%</td>
 						</tr>
 						<tr>
 							<td class="stock">當前總在險資金 (H<sub>open</sub>)</td>
-							<td class="num pos">3.010% &le; H<sub>max</sub> (6.00%)</td>
-							<td>3037/3443 保本歸零 (0.000%)；嘉澤 2.107%、藥華藥 0.882%、2887 0.021%；剩餘 r<sub>avail</sub> = <strong>2.990%</strong></td>
+							<td class="num pos">3.116% &le; H<sub>max</sub> (6.00%)</td>
+							<td>2887 0.020%＋3037/3443 0.000%＋嘉澤 2.149%＋藥華藥 0.947%；剩餘 r<sub>avail</sub> = <strong>2.884%</strong></td>
 						</tr>
 					</tbody>
 				</table>
 			</div>
 
 			<div class="callout" style="margin-bottom: 1.5rem;">
-				<p>🚨 <strong>凱利五大鐵律風控檢核與強制處置計畫</strong>：<br>
-					1. <strong>違反鐵律三（單檔 &gt; 25% 與產業集中度 &gt; 40%）</strong>：<code>3533 嘉澤</code> 市值 135,720 元（佔比 <strong>26.18%</strong>）突破 20%～25% 硬上限，且電子 AI 硬體板塊（3037 5.10% + 3443 8.94% + 3533 26.18%）合計 208,492 元（<strong>40.21%</strong>）突破 40% 上限！次日強制減碼 3533 嘉澤 <strong>28 股</strong>。<br>
-					2. <strong>違反鐵律二（停損幅度超過 8%）</strong>：<code>2887 台新新光金</code> 帳面淨虧損達 <strong>-19.79%</strong>（R<sub>t</sub> = -3.13R），次日開盤全數撤資 40 股維護鐵律。<br>
-					3. <strong>目標停利收割</strong>：<code>3037 欣興</code> 獲利達 <strong>+3.56R &ge; +2.50R</strong> 觸發 P3 目標停利，次日賣出 50%（16 股）。處置後總在險資金 H<sub>open</sub> 降至 <strong>2.233%</strong>，電子集中度降至 <strong>28.27%</strong>。</p>
+				<p>🚨 <strong>凱利五大鐵律與倉位結構檢核</strong>：<br>
+					1. <strong>違反鐵律三（單檔 &gt; 25% 與電子集中度貼近紅線）</strong>：<code>3533 嘉澤</code> 市值 127,920 元（佔比 <strong>25.17%</strong>）突破 20%～25% 硬上限，且單檔佔用帳戶 <strong>2.149%</strong> 在險資金（逾總在險熱度 2/3），電子族群合計佔比達 <code>39.40%</code> 緊貼 40% 紅線。<br>
+					2. <strong>觸發 P1 初始硬停損（3533 嘉澤、2887 台新新光金）</strong>：嘉澤現價 1,640 元跌破 P<sub>stop,0</sub> = 1,710.00 元（<strong>R<sub>t</sub> = -1.500R</strong>）；台新新光金 33.45 元遠低於 39.85 元（<strong>R<sub>t</sub> = -3.465R</strong>）。依鐵律二與 P1 最高優先級，次日開盤無條件市價清倉停損。<br>
+					3. <strong>觸發 P3 目標停利（3037 欣興）</strong>：未實現風險倍數達 <strong>+2.792R &ge; +2.50R</strong>，次日賣出 50%（16 股）鎖利，剩餘 16 股上調移動停利至 <strong>690.00 元（10MA）</strong>。處置後總在險資金 H<sub>open</sub> 驟降至 <strong>0.947%</strong>。</p>
 			</div>
 
 			<!-- 2887 台新新光金 -->
@@ -165,17 +165,17 @@
 					<div class="card-title" style="margin: 0;">2887 台新新光金</div>
 					<span class="badge badge-sell">🔴 撤資</span>
 				</div>
-				<p style="font-size: 0.875rem; margin-bottom: 0.5rem;">均線：<code>240MA (30.47) &lt; 5MA (34.31) &lt; 10MA (34.41) &lt; 20MA (36.68) &lt; 120MA (37.65) &lt; 60MA (40.36)</code>。收盤 33.85 元 (-0.15%)，量能 66,262 張，ATR<sub>14</sub> = 2.05 元。外資 +16,254 張、投信 -12,856 張、自營 +506 張（近 5 日法人 -31,259 張）。</p>
+				<p style="font-size: 0.875rem; margin-bottom: 0.5rem;">均線：<code>240MA (30.53) &lt; 5MA (34.06) &lt; 10MA (34.36) &lt; 20MA (36.43) &lt; 120MA (37.68) &lt; 60MA (40.22)</code>。收盤 33.45 元 (-1.18%)，量能 40,736 張（0.50x），ATR<sub>14</sub> = 1.95 元。外資 +1,997 張、投信 -199 張、自營 +12 張（近 5 日融資 +1,672 張）。</p>
 				<div class="kv-row">
 					<div class="kv-item"><span class="kv-label">平均成本</span><span class="kv-value">42.20</span></div>
 					<div class="kv-item"><span class="kv-label">庫存股數</span><span class="kv-value">40 股</span></div>
-					<div class="kv-item"><span class="kv-label">市值 (佔比)</span><span class="kv-value">1,354 (0.26%)</span></div>
-					<div class="kv-item"><span class="kv-label">未實現損益</span><span class="kv-value neg">-334 元 (-19.79%)</span></div>
-					<div class="kv-item"><span class="kv-label">R<sub>t</sub> / P<sub>stop,active</sub></span><span class="kv-value neg">-3.13R / 39.70 元</span></div>
+					<div class="kv-item"><span class="kv-label">市值 (佔比)</span><span class="kv-value">1,338 (0.26%)</span></div>
+					<div class="kv-item"><span class="kv-label">未實現損益</span><span class="kv-value neg">-350.00 (-20.73%)</span></div>
+					<div class="kv-item"><span class="kv-label">R<sub>t</sub> / P<sub>stop,active</sub></span><span class="kv-value neg">-3.465R / 39.85 元</span></div>
 				</div>
 				<div class="sub-block" style="margin-top: 0.75rem;">
 					<div class="sub-block-title">期望值引擎與凱利倉位計算</div>
-					<p style="font-size: 0.85rem; margin: 0;">• <strong>四維計分與 TC</strong>：S<sub>trend</sub>(8) + S<sub>vol</sub>(15, &rho;=0.245) + S<sub>chip</sub>(3) + S<sub>fund</sub>(15) = <strong>41 分</strong> &rArr; TC = <strong>+0.60</strong>。<br>• <strong>型態與條件勝率</strong>：<strong>Setup N</strong> &rArr; p = <strong>36.50%</strong>，q = <strong>63.50%</strong>；P<sub>stop</sub>=<strong>31.10 元</strong>（a=8.709%，D<sub>raw</sub> 8.12% 觸發 <code>ERR_STOP_TOO_WIDE</code>）；P<sub>target</sub>=<strong>45.35 元</strong>（b=33.388%）；B = <strong>3.83</strong>，E[R] = <strong>+0.764R</strong>，r* = 19.94%，r<sub>actual</sub> = 0%。<br>• <strong>在險與防線</strong>：r<sub>open</sub> = 0.021%。R<sub>t</sub> = -3.13R 觸發 <strong>P1 硬停損</strong>，次日開盤市價<strong>賣出出清 40 股</strong>（嚴禁攤平）。</p>
+					<p style="font-size: 0.85rem; margin: 0;">• <strong>四維計分與 TC</strong>：S<sub>trend</sub>(8) + S<sub>vol</sub>(15, &rho;=0.245) + S<sub>chip</sub>(3) + S<sub>fund</sub>(15) = <strong>41 分</strong> &rArr; TC = <strong>+0.60</strong>。<br>• <strong>型態與條件勝率</strong>：<strong>Setup N</strong> &rArr; p = <strong>36.50%</strong>，q = <strong>63.50%</strong>；現價定錨 P<sub>stop</sub>=<strong>31.10 元</strong>（a=7.610%）；P<sub>target</sub>=<strong>45.35 元</strong>（b=34.990%）；B = <strong>4.598</strong>，E[R] = <strong>+1.043R</strong>，r<sub>actual</sub> = 0%。<br>• <strong>在險與防線</strong>：r<sub>open</sub> = 0.020%。R<sub>t</sub> = -3.465R 嚴重觸發 <strong>P1 硬停損</strong>與鐵律二，次日開盤市價<strong>賣出出清 40 股</strong>（嚴禁攤平），收回 1,338 元。</p>
 				</div>
 			</div>
 
@@ -185,17 +185,17 @@
 					<div class="card-title" style="margin: 0;">3037 欣興</div>
 					<span class="badge badge-sell">🔴 減碼</span>
 				</div>
-				<p style="font-size: 0.875rem; margin-bottom: 0.5rem;">均線：<code>10MA (665.80) &lt; 20MA (700.65) &lt; 240MA (742.83) &lt; 5MA (744.40) &lt; 60MA (951.02) &lt; 120MA (951.98)</code>。收盤 826.00 元 (+8.83%)，量能 40,100 張（1.26x），ATR<sub>14</sub> = 69.04 元。三大法人買超 +2,361 張（連 2 買）。</p>
+				<p style="font-size: 0.875rem; margin-bottom: 0.5rem;">均線：<code>10MA (690.90) &lt; 20MA (703.70) &lt; 240MA (745.22) &lt; 5MA (772.80) &lt; 60MA (949.12) &asymp; 120MA (951.18)</code>。收盤 788.00 元 (-4.60%)，量能 38,511 張（1.21x），ATR<sub>14</sub> = 69.04 元。三大法人賣超 -2,985 張（外資 -703、投信 -1,924）。</p>
 				<div class="kv-row">
-					<div class="kv-item"><span class="kv-label">平均成本</span><span class="kv-value">646.53</span></div>
+					<div class="kv-item"><span class="kv-label">平均成本</span><span class="kv-value">646.53 (第 6 日)</span></div>
 					<div class="kv-item"><span class="kv-label">庫存股數</span><span class="kv-value">32 股</span></div>
-					<div class="kv-item"><span class="kv-label">市值 (佔比)</span><span class="kv-value">26,432 (5.10%)</span></div>
-					<div class="kv-item"><span class="kv-label">未實現損益</span><span class="kv-value pos">+5,743 元 (+27.76%)</span></div>
-					<div class="kv-item"><span class="kv-label">R<sub>t</sub> / P<sub>stop,active</sub></span><span class="kv-value pos">+3.56R / 665.00 元 (風險歸零)</span></div>
+					<div class="kv-item"><span class="kv-label">市值 (佔比)</span><span class="kv-value">25,216 (4.96%)</span></div>
+					<div class="kv-item"><span class="kv-label">未實現損益</span><span class="kv-value pos">+4,527.04 (+21.88%)</span></div>
+					<div class="kv-item"><span class="kv-label">R<sub>t</sub> / P<sub>stop,active</sub></span><span class="kv-value pos">+2.792R / 690.00 元 (風險歸零)</span></div>
 				</div>
 				<div class="sub-block" style="margin-top: 0.75rem;">
 					<div class="sub-block-title">期望值引擎與凱利倉位計算</div>
-					<p style="font-size: 0.85rem; margin: 0;">• <strong>四維計分與 TC</strong>：S<sub>trend</sub>(14) + S<sub>vol</sub>(15, &rho;=0.496) + S<sub>chip</sub>(16) + S<sub>fund</sub>(17) = <strong>62 分</strong> &rArr; TC = <strong>+2.70</strong>。<br>• <strong>型態與條件勝率</strong>：<strong>Setup N</strong> &rArr; p = <strong>41.75%</strong>，q = <strong>58.25%</strong>；現價 P<sub>stop</sub>=<strong>756.00 元</strong>（a=9.060%，D<sub>raw</sub> 41.40% 觸發 <code>ERR_STOP_TOO_WIDE</code>）；P<sub>target</sub>=<strong>1,550.00 元</strong>（b=87.066%），B = <strong>9.61</strong>，E[R] = <strong>+3.430R</strong>。<br>• <strong>在險與防線</strong>：保本價 651.00 元且 BIAS<sub>20</sub> = +17.89% &ge; 12%，升級強動能軌將 P<sub>stop,active</sub> 上移至 <strong>MA10 (665.00 元)</strong>，<strong>r<sub>open</sub> = 0.000%</strong>！R<sub>t</sub> = +3.56R &ge; +2.50R 觸發 <strong>P3 目標減碼 50%（次日賣出 16 股回收約 13,216 元）</strong>，剩餘 16 股破 10MA (665.80) 出清。</p>
+					<p style="font-size: 0.85rem; margin: 0;">• <strong>四維計分與 TC</strong>：S<sub>trend</sub>(14) + S<sub>vol</sub>(15, &rho;=0.425) + S<sub>chip</sub>(16) + S<sub>fund</sub>(17) = <strong>62 分</strong> &rArr; TC = <strong>+2.70</strong>。<br>• <strong>型態與條件勝率</strong>：<strong>Setup N</strong> &rArr; p = <strong>41.75%</strong>，q = <strong>58.25%</strong>；現價 P<sub>stop,raw</sub>=484.00（D<sub>raw</sub>/P 38.58% <code>ERR_STOP_TOO_WIDE</code>），ATR 夾擠 P<sub>stop</sub>=<strong>718.00 元</strong>（a=9.468%）；P<sub>target</sub>=<strong>1,560.00 元</strong>（b=97.385%），B = <strong>10.285</strong>，E[R] = <strong>+3.712R</strong>。<br>• <strong>在險與防線</strong>：保本價 651.00 元且升級強動能軌，P<sub>stop,active</sub> 上移至 <strong>MA10 (690.00 元)</strong>，<strong>r<sub>open</sub> = 0.000%</strong>！R<sub>t</sub> = +2.792R &ge; +2.50R 觸發 <strong>P3 目標減碼 50%（次日開盤賣出 16 股回收約 12,608 元，鎖約 +1.40R 淨利）</strong>，剩餘 16 股收盤跌破 10MA 出清。</p>
 				</div>
 			</div>
 
@@ -205,17 +205,17 @@
 					<div class="card-title" style="margin: 0;">3443 創意</div>
 					<span class="badge badge-hold">⚪ 續抱</span>
 				</div>
-				<p style="font-size: 0.875rem; margin-bottom: 0.5rem;">均線：<code>10MA (5,644.50) &lt; 120MA (5,916.17) &lt; 5MA (5,967.00) &lt; 20MA (6,413.50) &lt; 60MA (7,069.75)</code>。收盤 6,620.00 元 (+3.76%)，量能 2,672 張（0.94x），ATR<sub>14</sub> = 605.00 元。投信 +127 張、外資 -541 張、融資 5 日 -295 張。</p>
+				<p style="font-size: 0.875rem; margin-bottom: 0.5rem;">均線：<code>240MA (4,525.40) &lt; 10MA (5,777.50) &lt; 120MA (5,938.71) &lt; 5MA (6,295.00) &lt; 20MA (6,439.75) &lt; 60MA (7,085.08)</code>。收盤 6,730.00 元 (+1.66%)，量能 3,757 張（1.34x），ATR<sub>14</sub> = 586.79 元。外資 +194 張、投信 +352 張（合計 +533 張），融資 5 日 -34 張。</p>
 				<div class="kv-row">
-					<div class="kv-item"><span class="kv-label">平均成本</span><span class="kv-value">5,752.57 (今日加買3股)</span></div>
+					<div class="kv-item"><span class="kv-label">平均成本</span><span class="kv-value">5,752.57</span></div>
 					<div class="kv-item"><span class="kv-label">庫存股數</span><span class="kv-value">7 股</span></div>
-					<div class="kv-item"><span class="kv-label">市值 (佔比)</span><span class="kv-value">46,340 (8.94%)</span></div>
-					<div class="kv-item"><span class="kv-label">未實現損益</span><span class="kv-value pos">+6,072 元 (+15.08%)</span></div>
-					<div class="kv-item"><span class="kv-label">R<sub>t</sub> / P<sub>stop,active</sub></span><span class="kv-value pos">+1.89R / 5,790.00 元 (風險歸零)</span></div>
+					<div class="kv-item"><span class="kv-label">市值 (佔比)</span><span class="kv-value">47,110 (9.27%)</span></div>
+					<div class="kv-item"><span class="kv-label">未實現損益</span><span class="kv-value pos">+6,842.01 (+16.99%)</span></div>
+					<div class="kv-item"><span class="kv-label">R<sub>t</sub> / P<sub>stop,active</sub></span><span class="kv-value pos">+2.139R / 5,790.00 元 (風險歸零)</span></div>
 				</div>
 				<div class="sub-block" style="margin-top: 0.75rem;">
 					<div class="sub-block-title">期望值引擎與凱利倉位計算</div>
-					<p style="font-size: 0.85rem; margin: 0;">• <strong>四維計分與 TC</strong>：S<sub>trend</sub>(14) + S<sub>vol</sub>(15, &rho;=0.504) + S<sub>chip</sub>(22) + S<sub>fund</sub>(20) = <strong>71 分</strong> &rArr; TC = <strong>+3.60</strong>。<br>• <strong>型態與條件勝率</strong>：<strong>Setup N</strong> &rArr; p = <strong>44.00%</strong>，q = <strong>56.00%</strong>；現價 P<sub>stop</sub>=<strong>6,015.00 元</strong>（a=9.724%，D<sub>raw</sub> 26.74% <code>ERR_STOP_TOO_WIDE</code>）；P<sub>target</sub>=<strong>11,505.00 元</strong>（b=73.207%），B = <strong>7.53</strong>，E[R] = <strong>+2.753R</strong>。<br>• <strong>在險與防線</strong>：達 +1.89R &isin; [+1.50R, +2.50R) 進入保本上移軌，P<sub>stop,active</sub> = <strong>5,790.00 元</strong>（<strong>r<sub>open</sub> = 0.000%</strong>）！次日續抱 7 股；觸 5,790 全清、收破 MA20 (6,410) 減碼 3～7 股、漲達 +2.50R (<strong>6,890.00 元</strong>) 減碼 3 股。</p>
+					<p style="font-size: 0.85rem; margin: 0;">• <strong>四維計分與 TC</strong>：S<sub>trend</sub>(14) + S<sub>vol</sub>(15, &rho;=0.526) + S<sub>chip</sub>(22) + S<sub>fund</sub>(20) = <strong>71 分</strong> &rArr; TC = <strong>+3.60</strong>。<br>• <strong>型態與條件勝率</strong>：<strong>Setup N</strong> &rArr; p = <strong>44.00%</strong>，q = <strong>56.00%</strong>；現價 P<sub>stop,raw</sub>=4,850（D<sub>raw</sub>/P 27.93% <code>ERR_STOP_TOO_WIDE</code>），ATR 校正 P<sub>stop</sub>=<strong>6,140.00 元</strong>（a=9.352%）；P<sub>target</sub>=<strong>11,615.00 元</strong>（b=72.000%），B = <strong>7.699</strong>，E[R] = <strong>+2.828R</strong>。<br>• <strong>在險與防線</strong>：R<sub>t</sub> = +2.139R &isin; [+1.50R, +2.50R) 完成「保本上移軌」，P<sub>stop,active</sub> = <strong>5,790.00 元（r<sub>open</sub> = 0.000%）</strong>；因放量留上影線且加碼停損 22.95% &gt; 8%，不執行金字塔加碼。守穩 5,790 與 MA20 (6,435) 續抱 7 股，收站 <strong>6,895.00 元 (+2.50R)</strong> 次日 P3 減 3 股。</p>
 				</div>
 			</div>
 
@@ -223,19 +223,19 @@
 			<div class="card">
 				<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
 					<div class="card-title" style="margin: 0;">3533 嘉澤</div>
-					<span class="badge badge-sell">🔴 減碼</span>
+					<span class="badge badge-sell">🔴 撤資</span>
 				</div>
-				<p style="font-size: 0.875rem; margin-bottom: 0.5rem;">均線：<code>10MA (1,565.50) &lt; 5MA (1,643.00) &lt; 20MA (1,643.75) &lt; 60MA (1,716.75) &lt; 120MA (1,833.17) &lt; 240MA (1,875.94)</code>。收盤 1,740.00 元 (+2.65%) 站上季線，量能 1,127 張（0.64x），ATR<sub>14</sub> = 143.57 元。外資 -135 張、投信 +71 張。</p>
+				<p style="font-size: 0.875rem; margin-bottom: 0.5rem;">均線：<code>10MA (1,585.50) &lt; 20MA (1,646.50) &lt; 5MA (1,659.00) &lt; 60MA (1,716.00) &lt; 120MA (1,828.71) &lt; 240MA (1,877.48)</code>。收盤 1,640.00 元 (-5.75%) 跌破 20MA 與 60MA，量能 822 張（0.48x），ATR<sub>14</sub> = 139.29 元。外資 -165 張、投信 +51 張、融資 +78 張。</p>
 				<div class="kv-row">
 					<div class="kv-item"><span class="kv-label">平均成本</span><span class="kv-value">1,839.29</span></div>
 					<div class="kv-item"><span class="kv-label">庫存股數</span><span class="kv-value">78 股</span></div>
-					<div class="kv-item"><span class="kv-label">市值 (佔比)</span><span class="kv-value neg">135,720 (26.18% 超標)</span></div>
-					<div class="kv-item"><span class="kv-label">未實現損益</span><span class="kv-value neg">-7,745 元 (-5.40%)</span></div>
-					<div class="kv-item"><span class="kv-label">R<sub>t</sub> / P<sub>stop,active</sub></span><span class="kv-value neg">-0.79R / 1,710.00 元</span></div>
+					<div class="kv-item"><span class="kv-label">市值 (佔比)</span><span class="kv-value neg">127,920 (25.17% 超標)</span></div>
+					<div class="kv-item"><span class="kv-label">未實現損益</span><span class="kv-value neg">-15,544.62 (-10.84%)</span></div>
+					<div class="kv-item"><span class="kv-label">R<sub>t</sub> / P<sub>stop,active</sub></span><span class="kv-value neg">-1.500R / 1,710.00 元</span></div>
 				</div>
 				<div class="sub-block" style="margin-top: 0.75rem;">
 					<div class="sub-block-title">期望值引擎與凱利倉位計算</div>
-					<p style="font-size: 0.85rem; margin: 0;">• <strong>四維計分與 TC</strong>：S<sub>trend</sub>(11) + S<sub>vol</sub>(25, &rho;=0.413) + S<sub>chip</sub>(17) + S<sub>fund</sub>(9) = <strong>62 分</strong> &rArr; TC = <strong>+2.70</strong>。<br>• <strong>型態與條件勝率</strong>：<strong>Setup B</strong> &rArr; p = <strong>56.75%</strong>，q = <strong>43.25%</strong>；P<sub>stop</sub>=<strong>1,595.00 元</strong>（a=8.918%，D<sub>raw</sub> 24.43% <code>ERR_STOP_TOO_WIDE</code>）；P<sub>target</sub>=<strong>2,510.00 元</strong>（b=43.668%），B = <strong>4.90</strong>，E[R] = <strong>+2.346R</strong>。<br>• <strong>在險與防線</strong>：單檔佔用在險熱度高達 <strong>r<sub>open</sub> = 2.107%</strong>（全帳戶 70%）且突破 25% ＆ 電子 40% 鐵律三上限！次日於 1,740～1,800 元<strong>強制減碼 28 股</strong>壓回 50 股（佔比降至 16.78%、r<sub>open</sub> 降至 1.351%），剩餘嚴守 <strong>1,710.00 元</strong>（P1）與 <strong>1,640.00 元</strong>（P5 MA20）。</p>
+					<p style="font-size: 0.85rem; margin: 0;">• <strong>四維計分與 TC</strong>：S<sub>trend</sub>(6) + S<sub>vol</sub>(15, &rho;=0.389) + S<sub>chip</sub>(4) + S<sub>fund</sub>(9) = <strong>34 分</strong> &rArr; TC = <strong>-0.10</strong>。<br>• <strong>型態與條件勝率</strong>：<strong>Setup N</strong> &rArr; p = <strong>34.75%</strong>，q = <strong>65.25%</strong>；現價 P<sub>stop,raw</sub>=1,315（D<sub>raw</sub>/P 19.82% <code>ERR_STOP_TOO_WIDE</code>），ATR 校正 P<sub>stop</sub>=<strong>1,500.00 元</strong>（a=9.122%）；P<sub>target</sub>=<strong>2,265.00 元</strong>（b=37.525%），B = <strong>4.114</strong>，E[R] = <strong>+0.777R</strong>。<br>• <strong>在險與防線</strong>：單檔佔用在險熱度高達 <strong>r<sub>open</sub> = 2.149%</strong>（全投組 69%）且突破 25% 上限，同時現價 1,640 跌破 P<sub>stop,0</sub> = 1,710.00 元（R<sub>t</sub> = -1.500R）並跌破 20MA！嚴重觸發 <strong>P1 + P5 + 鐵律二/三</strong>，次日開盤市價<strong>全數賣出撤資 78 股</strong>，收回 127,920 元並釋放 2.149% Heat。</p>
 				</div>
 			</div>
 
@@ -245,17 +245,17 @@
 					<div class="card-title" style="margin: 0;">6446 藥華藥</div>
 					<span class="badge badge-hold">⚪ 續抱</span>
 				</div>
-				<p style="font-size: 0.875rem; margin-bottom: 0.5rem;">均線：<code>240MA (952.35) &lt; 10MA (1,178.50) &lt; 60MA (1,220.75) &lt; 5MA (1,233.00) &lt; 20MA (1,240.50) &lt; 120MA (1,243.97)</code>。收盤 1,290.00 元 (+4.45%) 收復月半年線，量能 1,700 張（<strong>0.45x 窒息量縮</strong>），ATR<sub>14</sub> = 80.71 元。外資 +564 張（5 日 +1,227 張）。</p>
+				<p style="font-size: 0.875rem; margin-bottom: 0.5rem;">均線：<code>240MA (955.42) &lt; 10MA (1,193.50) &lt; 60MA (1,219.75) &lt; 20MA (1,239.50) &lt; 120MA (1,246.17) &lt; 5MA (1,251.00)</code>。收盤 1,250.00 元 (-3.10%) 守穩月半年線，量能縮至 1,734 張（<strong>0.49x</strong>），ATR<sub>14</sub> = 77.86 元。外資 -218、投信 +84、近 5 日法人 +1,029 張。</p>
 				<div class="kv-row">
-					<div class="kv-item"><span class="kv-label">平均成本</span><span class="kv-value">1,292.75 (今日加買16股)</span></div>
+					<div class="kv-item"><span class="kv-label">平均成本</span><span class="kv-value">1,292.75</span></div>
 					<div class="kv-item"><span class="kv-label">庫存股數</span><span class="kv-value">48 股</span></div>
-					<div class="kv-item"><span class="kv-label">市值 (佔比)</span><span class="kv-value">61,920 (11.94%)</span></div>
-					<div class="kv-item"><span class="kv-label">未實現損益</span><span class="kv-value neg">-132 元 (-0.21%)</span></div>
-					<div class="kv-item"><span class="kv-label">R<sub>t</sub> / P<sub>stop,active</sub></span><span class="kv-value"> -0.10R / 1,205.00 元</span></div>
+					<div class="kv-item"><span class="kv-label">市值 (佔比)</span><span class="kv-value">60,000 (11.80%)</span></div>
+					<div class="kv-item"><span class="kv-label">未實現損益</span><span class="kv-value neg">-2,052.00 (-3.31%)</span></div>
+					<div class="kv-item"><span class="kv-label">R<sub>t</sub> / P<sub>stop,active</sub></span><span class="kv-value">-0.502R / 1,200.00 元</span></div>
 				</div>
 				<div class="sub-block" style="margin-top: 0.75rem;">
 					<div class="sub-block-title">期望值引擎與凱利倉位計算</div>
-					<p style="font-size: 0.85rem; margin: 0;">• <strong>四維計分與 TC</strong>：S<sub>trend</sub>(30 滿分) + S<sub>vol</sub>(25 滿分, &rho;=0.384) + S<sub>chip</sub>(16) + S<sub>fund</sub>(17) = <strong>88 分</strong> &rArr; TC = <strong>+5.30</strong>（全投組最高）。<br>• <strong>型態與條件勝率</strong>：<strong>Setup A 順勢突破</strong> &rArr; p = <strong>55.25%</strong>，q = <strong>44.75%</strong>；P<sub>stop</sub>=<strong>1,205.00 元</strong>（D<sub>raw</sub> 4.26% &le; 8% ✅ 經 ATR 夾擠 a=7.174%）；P<sub>target</sub>=<strong>1,810.00 元</strong>（b=39.725%），B = <strong>5.54</strong>，<strong>E[R] = +2.612R ✅</strong>，r* = 47.17%，<strong>r<sub>actual</sub> = 1.200%</strong>，理論上限 f<sub>actual</sub> = 16.73%（67 股）。<br>• <strong>在險與防線</strong>：當前 r<sub>open</sub> = 0.882% 合規。守穩 <strong>1,205.00 元</strong>續抱 48 股（暫不立即加碼）；達 <strong>1,455.00 元 (+1.50R)</strong> 上移保本 1,305 元，漲達 <strong>1,555.00 元 (+2.50R)</strong> P3 減碼 24 股，破 1,205 元全清。</p>
+					<p style="font-size: 0.85rem; margin: 0;">• <strong>四維計分與 TC</strong>：S<sub>trend</sub>(27) + S<sub>vol</sub>(20, &rho;=0.301) + S<sub>chip</sub>(21) + S<sub>fund</sub>(17) = <strong>85 分</strong> &rArr; TC = <strong>+5.00</strong>（全投組最高）。<br>• <strong>型態與條件勝率</strong>：<strong>Setup B 強勢拉回</strong> &rArr; p = <strong>62.50%</strong>，q = <strong>37.50%</strong>；現價 P<sub>stop,raw</sub>=1,040（D<sub>raw</sub>/P 16.80% <code>ERR_STOP_TOO_WIDE</code>），ATR 校正 P<sub>stop</sub>=<strong>1,150.00 元</strong>（a=8.585%）；P<sub>target</sub>=<strong>1,765.00 元</strong>（b=40.615%），B = <strong>4.731</strong>，<strong>E[R] = +2.582R</strong>，r* = 54.57%（新開倉 r<sub>actual</sub> = 0% 受限停損過寬）。<br>• <strong>在險與防線</strong>：當前 r<sub>open</sub> = <strong>0.947%</strong> 合規。日本子公司員工調查重訊量縮 0.49x 守穩 20/60MA 未觸 P0 撤離。守穩 <strong>1,200.00 元</strong>（P1）與 20MA <strong>1,235.00 元</strong>（P5 警界線）續抱 48 股；破 1,200 全清、收破 1,235 減半 24 股或全清。</p>
 				</div>
 			</div>
 		</section>
@@ -263,7 +263,7 @@
 		<!-- 分析指定個股 -->
 		<section class="section">
 			<h2 class="section-title">分析指定個股</h2>
-			<p style="font-size: 0.875rem; margin-bottom: 1rem;">雖大盤進入 <strong>🟢 Risk-On（S<sub>mkt</sub> = +3）</strong>，但指定名單 11 檔中，既有持倉 <code>3037 欣興</code>（+3.56R 觸發 P3 賣 16 股）與 <code>3443 創意</code>（+1.89R 保本續抱）現價追高皆超 8% 停損上限，其餘 9 檔未持股標的亦因剛自 11 月底急彈致 10 日結構停損距離高達 <strong>8.79%～28.09%</strong>（<code>ERR_STOP_TOO_WIDE</code>）或低於季線／缺乏催化，故次日<strong>新開倉買進委託全數為 0 股</strong>。</p>
+			<p style="font-size: 0.875rem; margin-bottom: 1rem;">雖依確定性公式核算大盤 <strong>S<sub>mkt</sub> = +3（Risk-On 門檻邊緣）</strong>，但因 11 月下旬劇震導致指定名單 11 檔個股之 10 日／5 日結構停損距離現價高達 <strong>8.85%～38.58%</strong>，且多數 1.0&times;ATR<sub>14</sub> 突破 8% 硬上限，全數觸發第 2.4 節 <code>ERR_STOP_TOO_WIDE</code> 拒絕閘門！故次日<strong>新開倉買進委託全數為 0 股</strong>，僅既有持股 <code>3037 欣興</code>（+2.79R P3 減碼 16 股）與 <code>3443 創意</code>（+2.14R 保本續抱 7 股）依持股指令執行，其餘 9 檔全數為 <strong>⚪ 觀望</strong>。</p>
 
 			<div class="sub-block">
 				<div class="sub-block-title">短期交易指定名單 11 檔全方位量化檢核矩陣</div>
@@ -289,173 +289,173 @@
 						<tbody>
 							<tr>
 								<td class="stock">1802 台玻</td>
-								<td class="num">68.70</td>
-								<td class="num pos">90 (30/20/20/20)</td>
-								<td class="num pos">+5.50</td>
-								<td>Setup B / 63.75%</td>
-								<td class="num">61.70 (10.774%)</td>
-								<td class="num">126.50 (83.549%)</td>
-								<td class="num">7.75</td>
-								<td class="num pos">+4.581R</td>
-								<td class="num">59.08% / 0%</td>
+								<td class="num">66.20</td>
+								<td class="num pos">71 (14/15/22/20)</td>
+								<td class="num pos">+3.60</td>
+								<td>Setup B / 59.00%</td>
+								<td class="num">59.50 (10.71%)</td>
+								<td class="num">118.00 (77.66%)</td>
+								<td class="num">7.25</td>
+								<td class="num pos">+3.87R</td>
+								<td class="num">53.35% / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-hold">⚪ 觀望</span></td>
-								<td><code>ERR_STOP_TOO_WIDE</code> (D<sub>raw</sub>/P = 28.09%)</td>
+								<td><code>ERR_STOP_TOO_WIDE</code> (D<sub>raw</sub>/P = 25.38%)</td>
 							</tr>
 							<tr>
 								<td class="stock">2303 聯電</td>
-								<td class="num">94.70</td>
-								<td class="num">59 (3/25/17/14)</td>
-								<td class="num pos">+2.40</td>
-								<td>Setup N / 41.00%</td>
-								<td class="num">87.10 (8.610%)</td>
-								<td class="num">183.00 (92.657%)</td>
-								<td class="num">10.76</td>
-								<td class="num pos">+3.822R</td>
-								<td class="num">35.52% / 0%</td>
+								<td class="num">91.50</td>
+								<td class="num">54 (3/15/22/14)</td>
+								<td class="num pos">+1.90</td>
+								<td>Setup N / 39.75%</td>
+								<td class="num">84.10 (8.67%)</td>
+								<td class="num">180.50 (96.68%)</td>
+								<td class="num">11.15</td>
+								<td class="num pos">+3.83R</td>
+								<td class="num">34.35% / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-hold">⚪ 觀望</span></td>
-								<td><code>ERR_STOP_TOO_WIDE</code> (16.26%), C<sub>t</sub> &lt; MA<sub>60</sub></td>
+								<td><code>ERR_SETUP_N</code>, <code>ERR_STOP_TOO_WIDE</code> (8.85%)</td>
 							</tr>
 							<tr>
 								<td class="stock">2409 友達</td>
-								<td class="num">26.80</td>
-								<td class="num">(見註)</td>
+								<td class="num">25.95</td>
+								<td class="num neg">16 (0/10/6/0)</td>
+								<td class="num neg">-1.90</td>
+								<td>Setup N / 30.25%</td>
+								<td class="num">23.60 (9.50%)</td>
 								<td class="num">&mdash;</td>
-								<td>Setup N / (無優勢)</td>
-								<td class="num">&mdash;</td>
-								<td class="num">&mdash;</td>
-								<td class="num">&mdash;</td>
-								<td class="num neg">&lt; 0</td>
+								<td class="num">1.45</td>
+								<td class="num neg">-0.26R</td>
 								<td class="num">&le;0 / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-hold">⚪ 觀望</span></td>
-								<td><code>ERR_TREND_TEMPLATE_FAIL</code>, Q3 虧損, 缺本地日檔</td>
+								<td><code>ERR_SETUP_N</code>, <code>ERR_NEGATIVE_EXPECTED_VALUE</code></td>
 							</tr>
 							<tr>
 								<td class="stock">3037 欣興</td>
-								<td class="num">826.00</td>
+								<td class="num">788.00</td>
 								<td class="num">62 (14/15/16/17)</td>
 								<td class="num pos">+2.70</td>
 								<td>Setup N / 41.75%</td>
-								<td class="num">756.00 (9.060%)</td>
-								<td class="num">1,550.00 (87.066%)</td>
-								<td class="num">9.61</td>
-								<td class="num pos">+3.430R</td>
-								<td class="num">35.69% / 0%</td>
+								<td class="num">718.00 (9.47%)</td>
+								<td class="num">1,560.00 (97.39%)</td>
+								<td class="num">10.29</td>
+								<td class="num pos">+3.71R</td>
+								<td class="num">&mdash; / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-sell">🔴 減碼</span></td>
-								<td><strong>持股 +3.56R 觸發 P3 賣 16 股</strong>；新單 <code>ERR_STOP_TOO_WIDE</code></td>
+								<td><strong>持股 +2.79R 觸發 P3 賣 16 股</strong>；新單 <code>ERR_STOP_TOO_WIDE</code></td>
 							</tr>
 							<tr>
 								<td class="stock">3081 聯亞</td>
-								<td class="num">1,830.00</td>
-								<td class="num">60 (3/20/20/17)</td>
-								<td class="num pos">+2.50</td>
-								<td>Setup C / 51.25%</td>
-								<td class="num">1,660.00 (9.875%)</td>
-								<td class="num">3,615.00 (96.956%)</td>
-								<td class="num">9.82</td>
-								<td class="num pos">+4.545R</td>
-								<td class="num">46.28% / 0%</td>
+								<td class="num">1,670.00</td>
+								<td class="num">55 (3/15/20/17)</td>
+								<td class="num pos">+2.00</td>
+								<td>Setup N / 40.00%</td>
+								<td class="num">1,495.00 (11.06%)</td>
+								<td class="num">3,470.00 (107.20%)</td>
+								<td class="num">9.69</td>
+								<td class="num pos">+3.28R</td>
+								<td class="num">33.81% / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-hold">⚪ 觀望</span></td>
-								<td><code>ERR_STOP_TOO_WIDE</code> (9.56% &gt; 8%), C<sub>t</sub> &lt; MA<sub>60</sub></td>
+								<td><code>ERR_SETUP_N</code>, <code>ERR_STOP_TOO_WIDE</code> (26.65%)</td>
 							</tr>
 							<tr>
 								<td class="stock">3443 創意</td>
-								<td class="num">6,620.00</td>
+								<td class="num">6,730.00</td>
 								<td class="num pos">71 (14/15/22/20)</td>
 								<td class="num pos">+3.60</td>
 								<td>Setup N / 44.00%</td>
-								<td class="num">6,015.00 (9.724%)</td>
-								<td class="num">11,505.00 (73.207%)</td>
-								<td class="num">7.53</td>
-								<td class="num pos">+2.753R</td>
-								<td class="num">36.56% / 0%</td>
+								<td class="num">6,140.00 (9.35%)</td>
+								<td class="num">11,615.00 (72.00%)</td>
+								<td class="num">7.70</td>
+								<td class="num pos">+2.83R</td>
+								<td class="num">&mdash; / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-hold">⚪ 續抱</span></td>
-								<td><strong>持股 +1.89R 保本續抱 7 股</strong>；新單 <code>ERR_STOP_TOO_WIDE</code></td>
+								<td><strong>持股 +2.14R 保本 5,790 續抱 7 股</strong>；新單 <code>ERR_STOP_TOO_WIDE</code></td>
 							</tr>
 							<tr>
 								<td class="stock">3529 力旺</td>
-								<td class="num">2,360.00</td>
-								<td class="num">58 (6/10/25/17)</td>
-								<td class="num pos">+2.30</td>
-								<td>Setup N / 40.75%</td>
-								<td class="num">2,150.00 (9.483%)</td>
-								<td class="num">3,870.00 (63.398%)</td>
-								<td class="num">6.69</td>
-								<td class="num pos">+2.132R</td>
-								<td class="num">31.89% / 0%</td>
+								<td class="num">2,595.00</td>
+								<td class="num">65 (11/15/22/17)</td>
+								<td class="num pos">+3.00</td>
+								<td>Setup A / 49.50%</td>
+								<td class="num">2,385.00 (8.68%)</td>
+								<td class="num">3,885.00 (49.13%)</td>
+								<td class="num">5.66</td>
+								<td class="num pos">+2.30R</td>
+								<td class="num">40.58% / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-hold">⚪ 觀望</span></td>
-								<td><code>ERR_STOP_TOO_WIDE</code> (27.97%), C<sub>t</sub> &lt; MA<sub>60</sub></td>
+								<td><code>ERR_STOP_TOO_WIDE</code> (18.50%), 一字漲停</td>
 							</tr>
 							<tr>
 								<td class="stock">3532 台勝科</td>
-								<td class="num">223.00</td>
-								<td class="num neg">29 (3/15/6/5)</td>
-								<td class="num neg">-0.60</td>
-								<td>Setup N / 33.50%</td>
-								<td class="num">202.50 (9.778%)</td>
-								<td class="num">504.00 (125.424%)</td>
-								<td class="num">12.83</td>
-								<td class="num pos">+3.632R</td>
-								<td class="num">28.32% / 0%</td>
+								<td class="num">205.00</td>
+								<td class="num neg">23 (3/15/0/5)</td>
+								<td class="num neg">-1.20</td>
+								<td>Setup N / 32.00%</td>
+								<td class="num">185.00 (10.34%)</td>
+								<td class="num">488.00 (137.46%)</td>
+								<td class="num">13.29</td>
+								<td class="num pos">+3.57R</td>
+								<td class="num">&mdash; / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-hold">⚪ 觀望</span></td>
-								<td><code>ERR_STOP_TOO_WIDE</code> (25.56%), 法人爆 3.92x 量倒貨</td>
+								<td><code>ERR_SETUP_N</code>, <code>ERR_STOP_TOO_WIDE</code> (19.02%)</td>
 							</tr>
 							<tr>
 								<td class="stock">3661 世芯-KY</td>
-								<td class="num">4,200.00</td>
-								<td class="num pos">67 (15/15/20/17)</td>
-								<td class="num pos">+3.20</td>
-								<td>Setup B / 58.00%</td>
-								<td class="num">3,825.00 (9.514%)</td>
-								<td class="num">6,415.00 (52.153%)</td>
-								<td class="num">5.48</td>
-								<td class="num pos">+2.760R</td>
-								<td class="num">50.34% / 0%</td>
+								<td class="num">4,220.00</td>
+								<td class="num pos">77 (20/15/25/17)</td>
+								<td class="num pos">+4.20</td>
+								<td>Setup B / 60.50%</td>
+								<td class="num">3,850.00 (9.35%)</td>
+								<td class="num">6,175.00 (45.74%)</td>
+								<td class="num">4.89</td>
+								<td class="num pos">+2.56R</td>
+								<td class="num">52.42% / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-hold">⚪ 觀望</span></td>
-								<td><code>ERR_STOP_TOO_WIDE</code> (23.69%), 連 2 季 OCF 為負</td>
+								<td><code>ERR_STOP_TOO_WIDE</code> (24.05%), ATR 8.76% &gt; 8%</td>
 							</tr>
 							<tr>
 								<td class="stock">4960 誠美材</td>
-								<td class="num">26.20</td>
-								<td class="num">47 (11/15/21/0)</td>
-								<td class="num pos">+1.20</td>
-								<td>Setup B / 53.00%</td>
-								<td class="num">23.80 (9.745%)</td>
-								<td class="num">41.85 (59.148%)</td>
-								<td class="num">6.07</td>
-								<td class="num pos">+2.747R</td>
-								<td class="num">45.26% / 0%</td>
+								<td class="num">25.35</td>
+								<td class="num">44 (11/15/18/0)</td>
+								<td class="num pos">+0.90</td>
+								<td>Setup N / 37.25%</td>
+								<td class="num">23.05 (9.66%)</td>
+								<td class="num">40.65 (59.77%)</td>
+								<td class="num">6.19</td>
+								<td class="num pos">+1.68R</td>
+								<td class="num">&mdash; / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-hold">⚪ 觀望</span></td>
-								<td><code>ERR_STOP_TOO_WIDE</code> (21.18%), S<sub>fund</sub> = 0 連 6 季虧損</td>
+								<td><code>ERR_SETUP_N</code>, <code>ERR_STOP_TOO_WIDE</code> (18.54%), S<sub>fund</sub>=0</td>
 							</tr>
 							<tr>
 								<td class="stock">4991 環宇-KY</td>
-								<td class="num">307.00</td>
-								<td class="num">56 (3/15/21/17)</td>
-								<td class="num pos">+2.10</td>
-								<td>Setup C / 50.25%</td>
-								<td class="num">276.00 (10.683%)</td>
-								<td class="num">594.00 (92.900%)</td>
-								<td class="num">8.70</td>
-								<td class="num pos">+3.872R</td>
-								<td class="num">44.53% / 0%</td>
+								<td class="num">282.50</td>
+								<td class="num">38 (3/15/3/17)</td>
+								<td class="num pos">+0.30</td>
+								<td>Setup N / 35.75%</td>
+								<td class="num">251.50 (11.56%)</td>
+								<td class="num">559.00 (97.29%)</td>
+								<td class="num">8.42</td>
+								<td class="num pos">+2.37R</td>
+								<td class="num">&mdash; / 0%</td>
 								<td class="num">0.0% / 0 股</td>
 								<td><span class="badge badge-hold">⚪ 觀望</span></td>
-								<td><code>ERR_STOP_TOO_WIDE</code> (8.79%), C<sub>t</sub> &lt; MA<sub>60</sub></td>
+								<td><code>ERR_SETUP_N</code>, <code>ERR_STOP_TOO_WIDE</code> (21.95%)</td>
 							</tr>
 						</tbody>
 					</table>
 				</div>
-				<p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.5rem;">註：<code>2409 友達</code>因本地 <code>stocks/</code> 暫無歷史完整日檔，依 12/02–12/03 公開數據判定受壓於 20MA (~26.86) 與 60MA (~31.18) 下落入 Setup N 且 Q3 EPS -0.33 轉虧，直接過濾為 0 股觀望。</p>
+				<p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.5rem;">註：<code>2409 友達</code>依 12/04 收盤與公開法人數據判定受壓於 20MA (~26.63) 與 60MA (~31.16) 下落入 Setup N（S<sub>stock</sub>=16、TC=-1.90）、Q3 EPS -0.33 元本業虧損（E[R]=-0.26R &lt; 0），觸發多項拒絕代碼維持 0 股觀望。</p>
 			</div>
 		</section>
 
@@ -463,7 +463,7 @@
 		<section class="section">
 			<h2 class="section-title">次日交易策略</h2>
 			<div class="sub-block">
-				<div class="sub-block-title">次日（12/04）掛單指令彙整（新買進全數 0 股；執行 2887 出清、3037 P3 停利與 3533 降倉）</div>
+				<div class="sub-block-title">次日掛單指令彙整（新買進全數 0 股；執行 3533 / 2887 撤資清倉與 3037 P3 停利）</div>
 				<div class="table-scroll">
 					<table class="data-table">
 						<thead>
@@ -479,13 +479,22 @@
 						</thead>
 						<tbody>
 							<tr>
+								<td class="stock">3533 嘉澤</td>
+								<td><strong>市價賣出</strong></td>
+								<td>P1 硬停損撤資</td>
+								<td>開盤市價</td>
+								<td><strong>78 股（100%）</strong></td>
+								<td>收回約 127,920 元</td>
+								<td>跌破 P<sub>stop,0</sub>=1,710（R<sub>t</sub>=-1.500R）＋ P5 破 20MA ＋ 單檔 25.17% 超標；釋放 2.149% Heat</td>
+							</tr>
+							<tr>
 								<td class="stock">2887 台新新光金</td>
 								<td><strong>市價賣出</strong></td>
-								<td>P1 硬停損出清</td>
+								<td>P1 硬停損撤資</td>
 								<td>開盤市價</td>
 								<td><strong>40 股（100%）</strong></td>
-								<td>收回約 1,354 元</td>
-								<td>嚴重觸發 P1 硬停損 (R<sub>t</sub> = -3.13R) 與鐵律二，無條件全清</td>
+								<td>收回約 1,338 元</td>
+								<td>嚴重觸發 P1 硬停損（R<sub>t</sub>=-3.465R）與鐵律二，無條件清倉</td>
 							</tr>
 							<tr>
 								<td class="stock">3037 欣興</td>
@@ -493,49 +502,40 @@
 								<td>P3 目標停利</td>
 								<td>開盤 / 盤中</td>
 								<td><strong>16 股（50%）</strong></td>
-								<td>收回約 13,216 元</td>
-								<td>觸發 P3 (+3.56R &ge; +2.50R) 鎖定約 +1.78R 獲利；剩餘 16 股防守上移至 <strong>MA10 (665.00 元)</strong></td>
-							</tr>
-							<tr>
-								<td class="stock">3533 嘉澤</td>
-								<td><strong>限/市價賣出</strong></td>
-								<td>強制降倉調節</td>
-								<td>開盤 / 1,740～1,800</td>
-								<td><strong>28 股（36%）</strong></td>
-								<td>收回約 48,720 元</td>
-								<td>矯正鐵律三單股 26.18% 與電子 40.21% 違規；剩餘 50 股嚴守 <strong>1,710 元</strong>（P1）與 <strong>1,640 元</strong>（MA20）</td>
+								<td>收回約 12,608 元</td>
+								<td>觸發 P3（+2.792R &ge; +2.50R）鎖定約 +1.40R 淨利；剩餘 16 股防守上移至 <strong>MA10 (690.00 元)</strong></td>
 							</tr>
 							<tr>
 								<td class="stock">3443 創意</td>
 								<td><strong>續抱設防</strong></td>
 								<td>保本上移 / P3 預掛</td>
-								<td>保本 5,790 / 停利 6,890</td>
+								<td>保本 5,790 / 停利 6,895</td>
 								<td>續抱 7 股</td>
 								<td>Open Risk 歸零 (0.000%)</td>
-								<td>達 +1.89R 保本上移至 <strong>5,790.00 元</strong>；若漲達 <strong>6,890 元</strong>再行觸發 P3 賣 3 股</td>
+								<td>達 +2.139R 保本上移 <strong>5,790.00 元</strong>、20MA 防線 6,435 元；收站 <strong>6,895 元</strong>再觸發 P3 賣 3 股</td>
 							</tr>
 							<tr>
 								<td class="stock">6446 藥華藥</td>
 								<td><strong>續抱設防</strong></td>
 								<td>P1 觸價硬停損</td>
-								<td>觸價 1,205.00 元</td>
+								<td>觸價 1,200.00 元</td>
 								<td>續抱 48 股</td>
-								<td>r<sub>open</sub> = 0.882%</td>
-								<td>全投組最高結構優勢 (E[R] = +2.612R)；破 <strong>1,205 元</strong>全清，達 1,455 元上移保本 1,305 元</td>
+								<td>r<sub>open</sub> = 0.947%</td>
+								<td>全投組最高結構優勢 (TC=+5.00, E[R]=+2.582R)；破 <strong>1,200 元</strong>全清，收破 20MA <strong>1,235 元</strong>減半 24 股或全清</td>
 							</tr>
 						</tbody>
 					</table>
 				</div>
 			</div>
 			<div class="card">
-				<div class="card-title">處置後投資組合風控健康度重估（出清 2887 40 股、P3 減碼 3037 16 股、降倉 3533 28 股）</div>
+				<div class="card-title">處置後投資組合風控健康度重估（出清 3533 78 股、出清 2887 40 股、P3 減碼 3037 16 股）</div>
 				<div class="kv-row">
-					<div class="kv-item"><span class="kv-label">處置後股票市值</span><span class="kv-value">208,476 元（40.21%）</span></div>
-					<div class="kv-item"><span class="kv-label">處置後現金儲備</span><span class="kv-value pos">約 310,009 元（59.79%）</span></div>
-					<div class="kv-item"><span class="kv-label">最高單檔 / 電子佔比</span><span class="kv-value pos">嘉澤 16.78% / 電子 28.27% ✅</span></div>
-					<div class="kv-item"><span class="kv-label">處置後總在險資金 H<sub>open</sub></span><span class="kv-value pos">2.233%（r<sub>avail</sub> 升至 3.767%）&le; H<sub>max</sub> (6.00%) ✅</span></div>
+					<div class="kv-item"><span class="kv-label">處置後股票市值</span><span class="kv-value">119,718 元（23.55%）</span></div>
+					<div class="kv-item"><span class="kv-label">處置後現金儲備</span><span class="kv-value pos">約 388,585 元（76.45%）</span></div>
+					<div class="kv-item"><span class="kv-label">最高單檔 / 電子佔比</span><span class="kv-value pos">藥華藥 11.80% / 電子 11.75% ✅</span></div>
+					<div class="kv-item"><span class="kv-label">處置後總在險資金 H<sub>open</sub></span><span class="kv-value pos">0.947%（r<sub>avail</sub> 升至 5.053%）&le; H<sub>max</sub> (6.00%) ✅</span></div>
 				</div>
-				<p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.5rem; margin-bottom: 0;">收回約 <code>63,290 元</code> 現金將可用現金比例大幅提升至近六成，在迎接 12/04 美國非農就業報告與下週 FOMC 利率決策前，兼顧複利進攻與極致尾部存活防禦。</p>
+				<p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.5rem; margin-bottom: 0;">收回約 <code>141,866 元</code> 現金將可用現金比例大幅提升至 <strong>76.45%</strong>，單檔與族群集中度風險徹底歸零，在迎戰 12/04 美國 NFP 與下週 FOMC/CPI/台指期結算之高波動窗口下，為單一時間線保留最強遍歷性存活優勢。</p>
 			</div>
 		</section>
 	</main>
